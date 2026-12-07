@@ -5,14 +5,16 @@ weights = '/pnfs/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_produc
 use_additional_hash = true
 
 [output]
-path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/numu/G4/numu_G4_sys.root'
+path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/numu/G4/numu_G4_sys_pi.root'
 histogram_destination = 'variations/'
 
 [[sysvar]]
 #name = 'reco_leading_muon_p'
-#bins = [15, 0, 3000]
-name = 'reco_visible_energy'
-bins = [30, 0, 5]
+#bins = [30, 0, 3000]
+#name = 'reco_visible_energy'
+#bins = [30, 0, 5]
+name = 'reco_leading_pion_p'
+bins = [30, 0, 3000]
 
 
 [[tree]]

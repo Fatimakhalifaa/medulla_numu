@@ -479,15 +479,25 @@ static int process_tree(cfg::ConfigurationTable & config, cfg::ConfigurationTabl
                 xs.clear(); ys.clear();
                 const bool morph = sp->type == "multisigma" &&
                                    std::find(kMorphDials.begin(), kMorphDials.end(), wv.name) != kMorphDials.end();
-                if(morph)
+               if(morph) //(Org)
                 {
                     // 5-point symmetric spline (same as the previous to_gundam)
                     double w1 = wv.size() ? wv.at(0) : 1.0;
                     if(!gfill::finite(w1) || !tree_is_nu) w1 = 1.0;
                     const double w05 = 1.0 + 0.5 * (w1 - 1.0);
                     xs = {-1, -0.5, 0, 0.5, 1};
-                    ys = {w1, w05, 1, w05, 1};
+                    ys = {w1, w05, 1, w05, w1};
                 }
+                /*
+                if(morph) 
+                {
+                    // linear in |nsigma|: 0 -> CV (1), +-1 -> alternative model (w1), +-2/+-3 extrapolated, >= 0
+                    double w1 = wv.size() ? wv.at(0) : 1.0;
+                    if(!gfill::finite(w1) || !tree_is_nu) w1 = 1.0;
+                    xs = {-3, -2, -1, -0.5, 0, 0.5, 1, 2, 3};
+                    for(double x : xs) ys.push_back(std::max(0.0, 1.0 + std::fabs(x) * (w1 - 1.0)));
+                }
+                */
                 else
                 {
                     const size_t m = std::min(wv.size(), sv.size());
