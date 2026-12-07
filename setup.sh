@@ -25,7 +25,7 @@ httokensh -a htvaultprod.fnal.gov -i icarus -- /bin/bash
 Use job id 85989373.0@jobsub01.fnal.gov to retrieve output
 # Create Project
 rm -fr /pnfs/icarus/scratch/users/faabdalr/nNew_med/numu_contained/
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_both.toml -p /pnfs/icarus/scratch/users/faabdalr/numu_xsec_sys -b 10 --create-project
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_both.toml -p /pnfs/icarus/scratch/users/faabdalr/numu_other_cvext -b 10 --create-project
 
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_contained.toml -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_contained_ps -b 10 --create-project
 
@@ -35,7 +35,7 @@ python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_test -e icarus --test-job --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 2
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu_xsec_sys -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 10
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu_other_cvext -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 10
 
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_contained_ps -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30
 
@@ -83,7 +83,7 @@ cmake .. && make -j4
 
 
 # Running the Selection
-./selection/medulla /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_both.toml
+./selection/medulla /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numu_cvext.toml
 
 ### Contained Use job id 30630250.0@jobsub05.fnal.gov to retrieve output
 ### Exiting Use job id 94168349.0@jobsub02.fnal.gov to retrieve output
