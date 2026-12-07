@@ -25,17 +25,17 @@ httokensh -a htvaultprod.fnal.gov -i icarus -- /bin/bash
 Use job id 85989373.0@jobsub01.fnal.gov to retrieve output
 # Create Project
 rm -fr /pnfs/icarus/scratch/users/faabdalr/nNew_med/numu_contained/
-python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_both.toml -p /pnfs/icarus/scratch/users/faabdalr/numu_other_cvext -b 10 --create-project
+python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numu_cvext.toml -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/numu/numu_cvext_test -b 10 --create-project
 
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_contained.toml -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_contained_ps -b 10 --create-project
 
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numuCC_inclusive_exiting.toml -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_exiting_ps -b 10 --create-project
 
 # Submit a test
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_test -e icarus --test-job --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 2
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/numu/numu_cvext_test -e icarus --test-job --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 2
 
 # Submit all jobs
-python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu_other_cvext -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 10
+python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/medulla_output/numu/numu_cvext_test -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30 --lifetime 10
 
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/numu/numu_contained_ps -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30
 
@@ -130,3 +130,5 @@ python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/cNew_med/numu_sc
 
 python3 batch/medulla.py -t /exp/icarus/data/users/fatima/medulla_numu/selection/toml/numu_G4.toml -p /pnfs/icarus/scratch/users/faabdalr/cNew_med/numu_G4 -b 10 --create-project
 python3 batch/medulla.py -p /pnfs/icarus/scratch/users/faabdalr/cNew_med/numu_G4 -e icarus --launch-jobs --branch feature/numu_analysis --memory 12000 --disk 30
+
+73011942.0@jobsub03.fnal.gov
