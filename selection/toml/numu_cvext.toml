@@ -25,9 +25,8 @@ michel_min_depositions  = 10.0
 michel_muon_ke_thresh   = 143.425
 michel_dist_thresh      = 10.0
 
-
 [general]
-output = "output_numuCCInclusive_uncontained"
+output = "output_numuCCInclusive"
 primfn = "default_primary_classification"
 pidfn = "default_pid"
 fsthresh = [
@@ -50,7 +49,8 @@ fsthresh = [
 # ICARUS MC NuMI Neutrino + Cosmics CV
 [[sample]]
 name = "cvext"
-path = "/pnfs/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/*.root"
+path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.root"
+#path = "/pnfs/icarus/persistent/users/kyjung/nuSyst/nuSyst_ZEXPPCA/*.root"
 ismc = true
 disable = false # Optional: default = false
 
@@ -76,7 +76,6 @@ disable = false # Optional: default = false
 [[tree]]
 name = "selected"
 sim_only = false
-#isdata = false
 add_systematics = false
 add_exposure = true
 mode = "reco"
@@ -90,16 +89,14 @@ cut = [
     { name = "no_electrons",              type = "reco", parameters = [ "@electron_threshold" ] },
     { name = "muon_softmax_cut",          type = "reco", parameters = [ "@muon_softmax", "@greater_than" ] },
     { name = "primary_muon_softmax_cut",  type = "reco", parameters = [ "@primary_muon_softmax", "@greater_than" ] },
-   #{ name = "extra_em_shower_veto",      type = "reco", parameters = [ "@em_veto_max_extra", "@em_veto_ke_threshold" ] },  # enable to apply as a cut
     { name = "leading_muon_energy_cut",   type = "reco", parameters = [ "@muon_threshold" ] },
-    #{ name = "flash_score_cut",           type = "reco", parameters = [ "@flash_score_threshold"]},
-    # STUDY RUN: flash cut moved to branch-only so removed events stay in the file.
-    # Restore this line for the nominal selection.
-    #{ name = "exiting_flash_score_cut",   type = "reco", parameters = [288.0] },
+    { name = "exiting_muon_length_cut",   type = "reco", parameters = [100] },
+    { name = "exiting_flash_score_cut",   type = "reco", parameters = [288.0] },
     { name = "vertex_z_veto_cut",         type = "reco", parameters = [-100.0, 100.0] },
     { name = "trigger_emulation_cut",     type = "event", decrements_exposure = false },
     { name = "data_quality_cut",          type = "event", decrements_exposure = true  },
 ]
+
 branch = [
     # --- extra-EM-shower veto: flags (toggle offline) ---
     { name = "em_veto_0_25",                type = "both" },
@@ -368,8 +365,11 @@ branch = [
     { name = "muon_reco_quality_cut",     type = "reco", parameters = [ "@mcs_csda_diff_thresh" ] },
     { name = "michel_attached_muon",      type = "reco", parameters = [ "@michel_min_depositions", "@michel_muon_ke_thresh", "@michel_dist_thresh" ] },
 
-    { name = "muon_energy_synth",   type = "true" },
-    { name = "muon_energy_synth_r", type = "true" },
+    { name = "muon_energy_synth",      type = "true" },
+    { name = "muon_energy_synth_r",    type = "true" },
+    { name = "muon_momentum_synth",    type = "true" },
+    { name = "muon_momentum_unsmeared", type = "true" },
+    { name = "muon_ke_synth",          type = "true" },
 ]
 
 [[tree]]
@@ -388,6 +388,7 @@ cut = [
     { name = "leading_muon_energy_cut",   type = "true",  parameters = [ "@muon_threshold" ]     },
     { name = "vertex_z_veto_cut",         type = "true", parameters = [-100.0, 100.0] },
 ]
+
 branch = [
     # --- extra-EM-shower veto: flags (toggle offline) ---
     { name = "em_veto_0_25",                type = "both" },
@@ -654,8 +655,11 @@ branch = [
     { name = "muon_reco_quality_cut",     type = "reco", parameters = [ "@mcs_csda_diff_thresh" ] },
     { name = "michel_attached_muon",      type = "reco", parameters = [ "@michel_min_depositions", "@michel_muon_ke_thresh", "@michel_dist_thresh" ] },
 
-    { name = "muon_energy_synth",   type = "true" },
-    { name = "muon_energy_synth_r", type = "true" },
+    { name = "muon_energy_synth",      type = "true" },
+    { name = "muon_energy_synth_r",    type = "true" },
+    { name = "muon_momentum_synth",    type = "true" },
+    { name = "muon_momentum_unsmeared", type = "true" },
+    { name = "muon_ke_synth",          type = "true" },
 ] 
 
 
