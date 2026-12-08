@@ -18,6 +18,7 @@
 #define MUON_MOMENTUM_PROXY_H
 #include <cmath>
 #include <limits>
+#include <algorithm>
 
 #include "framework.h"
 #include "variables.h"
@@ -47,14 +48,14 @@ namespace vars
     /**
      * @brief Unsmeared counterpart [GeV/c], from the same true leptonic energy
      * the proxy starts from. Use it to check bias/resolution of the proxy:
-     * (muon_momentum_synth - muon_momentum_true_lep) / muon_momentum_true_lep.
+     * (muon_momentum_synth - muon_momentum_unsmeared) / muon_momentum_unsmeared.
      */
     template<class T>
-    double muon_momentum_true_lep(const T & obj)
+    double muon_momentum_unsmeared(const T & obj)
     {
         return momentum_from_energy_gev(leptonic_visible_energy(obj));
     }
-    REGISTER_VAR_SCOPE(RegistrationScope::True, muon_momentum_true_lep, muon_momentum_true_lep);
+    REGISTER_VAR_SCOPE(RegistrationScope::True, muon_momentum_unsmeared, muon_momentum_unsmeared);
 
     /** @brief Proxy muon kinetic energy [GeV] = E_synth - m_mu (>= 0). */
     template<class T>
