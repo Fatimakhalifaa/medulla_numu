@@ -9,6 +9,10 @@
  * @author mueller@fnal.gov
  */
 #include <iostream>
+#include <string>
+#include <vector>
+#include <map>
+#include <algorithm>
 
 #include "trees.h"
 #include "detsys.h"
@@ -66,9 +70,18 @@ void sys::trees::copy_tree(cfg::ConfigurationTable & table, TFile * output, TFil
      */
     TTree * input_tree = (TTree *) input->Get(table.get_string_field("origin").c_str());
     int run, subrun, event;
-    double br[input_tree->GetNbranches()-3];
-    for (int i = 0; i < input_tree->GetNbranches()-3; i++)
-        input_tree->SetBranchAddress(input_tree->GetListOfBranches()->At(i)->GetName(), br+i);
+    // Collect the double branches by name, so the position of Run/Subrun/Evt
+    // in the input TTree does not matter.
+    std::vector<std::string> dnames;
+    for (TObject * o : *input_tree->GetListOfBranches())
+    {
+        std::string n = o->GetName();
+        if (n != "Run" && n != "Subrun" && n != "Evt")
+            dnames.push_back(n);
+    }
+    std::vector<double> br(dnames.size());
+    for (size_t i = 0; i < dnames.size(); ++i)
+        input_tree->SetBranchAddress(dnames[i].c_str(), &br[i]);
     input_tree->SetBranchAddress("Run", &run);
     input_tree->SetBranchAddress("Subrun", &subrun);
     input_tree->SetBranchAddress("Evt", &event);
@@ -82,8 +95,8 @@ void sys::trees::copy_tree(cfg::ConfigurationTable & table, TFile * output, TFil
      * the input TTree. This process streamlines the copying of the values
      * from the input TTree to the output TTree.
      */
-    for (int i = 0; i < input_tree->GetNbranches()-3; i++)
-        output_tree->Branch(input_tree->GetListOfBranches()->At(i)->GetName(), br+i);
+    for (size_t i = 0; i < dnames.size(); ++i)
+        output_tree->Branch(dnames[i].c_str(), &br[i]);
     output_tree->Branch("Run", &run);
     output_tree->Branch("Subrun", &subrun);
     output_tree->Branch("Evt", &event);
@@ -145,12 +158,12 @@ void sys::trees::copy_with_weight_systematics(cfg::ConfigurationTable & config, 
     std::map<std::string, double> brs;
     double nu_id;
     Int_t run, subrun, event;
-    for(int i(0); i < input_tree->GetNbranches()-3; ++i)
+    for(TObject * o : *input_tree->GetListOfBranches())
     {
-        std::string brname = input_tree->GetListOfBranches()->At(i)->GetName();
+        std::string brname = o->GetName();
         
-        // We explicitly handle this branch, so we skip it in this loop.
-        if(brname == "true_neutrino_id")
+        // We explicitly handle these branches, so we skip them in this loop.
+        if(brname == "true_neutrino_id" || brname == "Run" || brname == "Subrun" || brname == "Evt")
             continue;
 
         // Initialize the branch value to 0 and set the branch address.

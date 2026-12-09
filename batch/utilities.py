@@ -102,7 +102,8 @@ def get_samples(
     # Process the samples and batch them if requested.
     batches = []
     for sample in enabled_samples:
-        paths = glob(sample['path'])
+        #paths = glob(sample['path'])
+        paths = [p for p in glob(sample['path']) if os.path.getsize(p) > 0]   # skip 0-byte input files
         if len(paths) == 0:
             raise FileNotFoundError(f"No files found for sample {sample.get('name', '<unknown>')} with path {sample['path']}")
         if batch_size is None or batch_size <= 0:
