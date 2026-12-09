@@ -46,7 +46,7 @@ fsthresh = [
 # Sample G4
 # =============================================================================
 [[sample]] # G4 (numu_G4.toml)
-name = "nominal"
+name = "G4_CV"
 path = "/pnfs/icarus/persistent/users/kyjung/G4Reweight/NuMI/icaruspro_production_v09_89_01_02p02_2025A_NuMI_nuCos_CV_detsys_nu_cos_CV_scrub/*.flat.root"
 ismc = true
 disable = false

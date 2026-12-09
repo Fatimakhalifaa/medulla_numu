@@ -46,13 +46,13 @@ fsthresh = [
 # Samples — detector systematics (numu_null_cv.toml)
 # =============================================================================
 
-[[sample]]
+[[sample]] # CV (numu_cv.toml)
 name = "cv"
 path = "/pnfs/icarus/persistent/users/spine/NuMI/Nu_det_sys/CV/*.root"
 ismc = true
 disable = false
 
-[[sample]] # Null variation (numu_Null_CV.toml)
+[[sample]] # Null variation (numu_null.toml)
 name = "var00"
 path = "/pnfs/icarus/persistent/users/dcarber/spine/NuMI_Nu_det_sys_flat_cafs/Null/*.root"
 ismc = true

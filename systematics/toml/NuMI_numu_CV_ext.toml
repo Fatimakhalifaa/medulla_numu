@@ -1,19 +1,18 @@
 [input]
-path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/numu/numu_all.root'
+path = '/exp/icarus/data/users/fatima/medulla_output/numu/selection/numu_xsec_det.root'
 weights = '/pnfs/icarus/persistent/users/dcarber/spine/NuMI_CV_ext/v09_89_01_02p02_redo/*.flat.root'
-
 
 use_additional_hash = true
 
 [output]
-path = '/exp/icarus/data/users/fatima/Medulla_output/Systematics/numu/numu_both_xsec_det_sys.root'
+path = '/exp/icarus/data/users/fatima/medulla_output/numu/systematics/numu_xsec_det_sys.root'
 histogram_destination = 'variations/'
 
 [[sysvar]]
-#name = 'reco_leading_muon_p'
-#bins = [15, 0, 3000]
-name = 'reco_visible_energy'
-bins = [30, 0, 5]
+#name = 'reco_leading_muon_p'; #bins = [30, 0, 3000]
+#name = 'reco_visible_energy'; #bins = [30, 0, 5]
+name = 'reco_leading_muon_p_ana'
+bins = [15, 300, 3000]
 
 [variations]
 keys = [ 'cv', 'var01p','var01m', 'var02m','var02p', 'var03m', 'var03p','var04m','var04p','var05','var06','var07','var08','var09']
